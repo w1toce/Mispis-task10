@@ -1,0 +1,26 @@
+@startuml
+skinparam monochrome true
+skinparam dpi 240
+skinparam backgroundColor white
+skinparam defaultFontColor black
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+skinparam shadowing false
+actor Оператор as O
+participant Main as M
+participant "teacher : Lecturer" as T
+O -> M : Название проекта
+create participant "project : Project" as P
+M -> P : new Project(name, start, end)
+O -> M : 12
+M -> T : join(project, 12)
+activate T
+create participant "p : Participation" as E
+T -> E : new Participation(this, project, 12)
+T -> T : work.put(project, p)
+T --> M : p
+deactivate T
+participant "university : University" as U
+M -> U : validate(staff, courses, projects)
+M --> O : Сотрудник, проект, часы
+@enduml

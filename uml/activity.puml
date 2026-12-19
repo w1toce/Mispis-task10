@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+skinparam dpi 240
+skinparam backgroundColor white
+skinparam defaultFontColor black
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+skinparam shadowing false
+start
+:Вывести данные университета и курс;
+:Считать название проекта;
+if (Название пустое?) then (да)
+  :Сообщить об ошибке;
+  stop
+else (нет)
+  :Создать проект;
+endif
+repeat
+  :Считать часы;
+  :Разобрать число и проверить значение;
+backward :Запросить повторный ввод;
+repeat while (Ошибка?) is (да) not (нет)
+:Сохранить участие;
+:Проверить назначения в университете;
+:Вывести сотрудника, проект и часы;
+stop
+@enduml

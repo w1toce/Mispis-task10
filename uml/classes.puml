@@ -1,0 +1,96 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam dpi 240
+skinparam backgroundColor white
+skinparam defaultFontColor black
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+skinparam nodesep 25
+skinparam ranksep 40
+class AdministrativeEmployee {
++AdministrativeEmployee(int, String, String)
+}
+class Course {
+-{static} final Set<Integer> ids
++final int id
++final String name
++final float hours
++Course(int, String, float)
+}
+class Dean {
++Dean(int, String, String)
+}
+abstract class Employee {
+-{static} final Set<Integer> codes
+-{static} int counter
++final int ssNo
++final String name
++final String email
++{static} synchronized int count()
+#{static} int check(int, String, Set<Institute>)
++Employee(int, String, String)
+}
+class Faculty {
++final String name
++final Dean dean
++final List<Institute> institutes
++Faculty(String, Dean, List<Institute>)
+}
+class Institute {
++final String name
++final String address
++Institute(String, String)
+}
+class Lecturer {
++final Set<Course> courses
+-{static} int checkCourses(int, Set<Course>)
++Lecturer(int, String, String, String, Set<Institute>, Set<Course>)
+}
+class Main {
++Main()
++{static} void main(String[])
+}
+class Participation {
++final ResearchAssociate researcher
++final Project project
++final int hours
+~Participation(ResearchAssociate, Project, int)
+}
+class Project {
++final String name
++final LocalDate start
++final LocalDate end
++Project(String, LocalDate, LocalDate)
+}
+class ResearchAssociate {
+-final Map<Project, Participation> work
++final String fieldOfStudy
++final Set<Institute> institutes
++Participation join(Project, int)
++List<Participation> projects()
++ResearchAssociate(int, String, String, String, Set<Institute>)
+}
+class University {
++final String name
++final List<Faculty> faculties
++void validate(Set<ResearchAssociate>, Set<Course>, Set<Project>)
++University(String, List<Faculty>)
+}
+AdministrativeEmployee --|> Employee
+Dean --|> AdministrativeEmployee
+Lecturer --|> ResearchAssociate
+ResearchAssociate --|> Employee
+
+University "1" *-- "1..*" Faculty
+Faculty "1" *-- "1..*" Institute
+Dean "1" -- "0..1" Faculty : leads
+ResearchAssociate "1..*" --o "1..*" Institute
+Lecturer "1..*" -- "1..*" Course
+ResearchAssociate "1" -- "0..*" Participation
+Participation "1..*" -- "1" Project
+Main ..> University
+Main ..> Lecturer
+@enduml
